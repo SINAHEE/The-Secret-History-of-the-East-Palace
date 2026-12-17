@@ -74,7 +74,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   <button class="item" type="button" data-to="relation"><em>陸</em><b>關係</b><span>관계도</span></button>
   <button class="item" type="button" data-to="scene-day"><em>柒</em><b>第一幕</b><span>볕 드는 동궁</span></button>
   <button class="item" type="button" data-to="scene-night"><em>捌</em><b>第二幕</b><span>회랑 뒤편</span></button>
-  <button class="item" type="button" data-to="prompt"><em>玖</em><b>畫訣</b><span>프롬프트</span></button>
+  <button class="item" type="button" data-to="mono"><em>玖</em><b>野史</b><span>동궁의 뒷이야기</span></button>
+  <button class="item" type="button" data-to="prompt"><em>拾</em><b>畫訣</b><span>프롬프트</span></button>
 </nav>
 
 <main class="app" id="app">
@@ -310,14 +311,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .shd{margin:28px 22px 26px}
 .shd .seal{color:var(--k2)}
 .scn{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23000' stroke-width='.8'%3E%3Cpath d='M14 2L26 14L14 26L2 14Z'/%3E%3Cpath d='M14 8L20 14L14 20L8 14Z' /%3E%3C/g%3E%3Cg fill='%23000'%3E%3Ccircle cx='14' cy='14' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='28' cy='0' r='1.2'/%3E%3Ccircle cx='0' cy='28' r='1.2'/%3E%3Ccircle cx='28' cy='28' r='1.2'/%3E%3C/g%3E%3C/svg%3E");container-type:size;padding:56px 0 130px}
-.shero{position:relative;height:66cqh;min-height:430px;overflow:hidden;background:#000}
-.shero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 40%);filter:saturate(.85);animation:pz 16s ease-in-out infinite alternate}
-.shero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0c11aa,#0d0c1100 22%,#0d0c1100 48%,#0d0c11d9 76%,var(--ink))}
+.shero{position:relative;overflow:hidden;background:#000}
+.shero img{display:block;width:100%;height:auto;filter:saturate(.88)}
+.shero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0c1100 70%,#0d0c1166)}
 .shero .fr{position:absolute;z-index:2;inset:10px;border:1px solid #c8a86a55;pointer-events:none}
 .sact{position:absolute;z-index:3;top:22px;left:20px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .sact b{writing-mode:vertical-rl;font-family:var(--f-h);font-weight:900;font-size:15px;letter-spacing:.45em;color:var(--gold2);padding:10px 6px;border:1px solid #c8a86a88;background:#0d0c1166}
 .stitle{margin-bottom:10px;font-family:var(--f-h);font-weight:900;font-size:40px;line-height:1.1;letter-spacing:.16em;padding-left:.16em;background:linear-gradient(180deg,#fff6dc,#ecd5a0 50%,#c9a865);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px #000)}
-.sbase{position:absolute;z-index:3;left:0;right:0;bottom:80px;text-align:center;padding:0 24px}
+.sbase{margin-top:20px;text-align:center;padding:0 24px}
 .sbase .tg{font-family:var(--f-h);font-weight:600;font-size:16px;line-height:1.7;color:var(--ivory);text-shadow:0 2px 10px #000;word-break:keep-all}
 .sbase .tg::before,.sbase .tg::after{color:var(--k2);font-weight:900}
 .sbase .tg::before{content:"「 "}.sbase .tg::after{content:" 」"}
@@ -334,12 +335,29 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .snote{margin:30px 30px 0;text-align:center;font-family:var(--f-h);font-weight:600;font-size:16px;line-height:1.95;color:#ddd4c4;word-break:keep-all}
 .snote::before,.snote::after{content:"";display:block;width:1px;height:26px;margin:0 auto 14px;background:linear-gradient(#0000,var(--gold))}
 .snote::after{margin:14px auto 0;background:linear-gradient(var(--gold),#0000)}
+.still{margin:30px 0 0;background:#000;cursor:pointer}
+.still .sbar{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 14px;font-family:var(--f-h);font-size:11px;letter-spacing:.3em;color:#efe7d8b3}
+.still .sbar span:first-child{color:var(--k2)}
+.still .sbar.b{gap:12px}
+.still .pg{flex:1;height:1px;background:#ffffff22;position:relative}
+.still .pg i{position:absolute;left:0;top:-.5px;bottom:-.5px;width:0;background:var(--k2);transition:width .3s}
+.still .n{font-size:11px;letter-spacing:.15em}
+.still .sw{position:relative}
+.still img{display:block;width:100%;height:auto;filter:saturate(.9)}
+.still .sw::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 62%,#000a)}
+.still .subs{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;text-align:center}
+.still .k1{font-family:var(--f-b);font-weight:700;font-size:14.5px;line-height:1.5;word-break:keep-all;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 8px #000;transition:opacity .3s}
+.still .subs[data-w=b] .k1{color:#f7bccf}
+.still .subs.swap .k1{opacity:0}
+.sctl2{display:flex;justify-content:flex-end;gap:8px;margin:10px 16px 0}
+.sctl2 button{width:44px;height:36px;border:1px solid #c8a86a44;color:var(--gold2);font-size:11px}
+.sctl2 button:disabled{opacity:.25}
 .smount{position:relative;margin:34px 16px 0;padding:12px;background:linear-gradient(var(--m1),var(--m2));box-shadow:inset 0 0 0 1px #c8a86a55,inset 0 0 0 4px #0003,inset 0 0 0 5px #c8a86a33,0 18px 30px -10px #000c}
 .smount::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background:var(--pc);-webkit-mask:var(--pat) 0 0/28px 28px;mask:var(--pat) 0 0/28px 28px}
 .smount>*{position:relative;z-index:1}
 .scene{position:relative;cursor:pointer;background:#000;box-shadow:0 0 0 1px #c8a86a88}
-.scene .sw{position:relative;aspect-ratio:4/3.4;overflow:hidden}
-.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 20%);filter:saturate(.9);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.scene .sw{position:relative;overflow:hidden}
+.scene img{display:block;width:100%;height:auto;filter:saturate(.9);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .scene:active img{transform:scale(1.02)}
 .scene .loc{top:12px;left:12px}
 .slip{position:relative;padding:18px 18px 14px;color:#2a211c;background:radial-gradient(120% 90% at 30% 10%,#f6efe0,#ece2cc 60%,#e2d5b9);box-shadow:0 0 0 1px #b08f5288}
@@ -359,6 +377,48 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 </style>
 <div id="sceneList" style="display:contents"></div>
 
+<style>
+#mono{padding-left:0;padding-right:0}
+#mono .sh{margin-left:22px;margin-right:22px}
+.chap{margin:6px 22px 30px;text-align:center}
+.chap small{display:block;font-family:var(--f-h);font-weight:900;font-size:13px;letter-spacing:.5em;padding-left:.5em;color:var(--pink)}
+.chap h3{margin-top:12px;font-family:var(--f-h);font-weight:900;font-size:26px;line-height:1.4;letter-spacing:.06em;color:var(--ivory);word-break:keep-all}
+.chap p{margin-top:10px;font-size:13px;letter-spacing:.15em;color:var(--mute)}
+.chap::after{content:"◆";display:block;margin-top:18px;font-size:9px;color:var(--gold)}
+.story{padding:0 24px}
+.story p{font-size:16px;line-height:2.05;color:#e6ddcd;word-break:keep-all;text-indent:.8em}
+.story p+p{margin-top:14px}
+.story p.d{text-indent:0;color:#f3e3e9}
+.story p.o{color:#e9eef0}
+.story p.m{font-style:italic;font-synthesis:style}
+.story p.c{text-indent:0;text-align:center;font-family:var(--f-h);font-weight:600;color:var(--gold2)}
+.story .brk{margin:34px 0;text-align:center;font-size:9px;letter-spacing:1.4em;padding-left:1.4em;color:var(--gold)}
+.story figure{margin:30px -24px;background:#000}
+.story figure img{display:block;width:100%;height:auto}
+.story figcaption{padding:10px 24px 0;text-align:center;font-family:var(--f-h);font-size:12px;letter-spacing:.2em;color:var(--mute);background:var(--ink)}
+.story .empty{text-indent:0;text-align:center;color:var(--dim);font-size:13.5px;padding:40px 0;border:1px dashed #c8a86a44}
+.chaps{display:flex;flex-direction:column;gap:14px;margin:0 16px}
+.ch2{scroll-margin-top:66px;border:1px solid #c8a86a44;background:linear-gradient(#16141b,#100f15)}
+.ch2>button{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:12px;text-align:left}
+.ch2 .th{width:64px;height:64px;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 1px #c8a86a55}
+.ch2 .tt small{display:block;font-family:var(--f-h);font-weight:900;font-size:11.5px;letter-spacing:.4em;color:var(--pink)}
+.ch2 .tt b{display:block;margin-top:5px;font-family:var(--f-h);font-weight:900;font-size:17px;line-height:1.35;color:var(--ivory);word-break:keep-all}
+.ch2 .tt span{display:block;margin-top:4px;font-size:12px;letter-spacing:.15em;color:var(--mute)}
+.ch2 .ar{width:28px;height:28px;display:grid;place-items:center;border:1px solid #c8a86a66;color:var(--gold2);font-size:11px;transition:transform .35s}
+.ch2.open .ar{transform:rotate(180deg)}
+.ch2 .body{display:none;padding:6px 0 30px;border-top:1px solid #c8a86a33}
+.ch2.open .body{display:block;animation:up .6s both}
+.ch2 .chap{margin:26px 22px 26px}
+.ch2 .story{padding:0 20px}
+.ch2 .story figure{margin:28px -20px}
+.ch2 .story figcaption{padding:10px 20px 0}
+.ch2 .sfin{margin-top:34px}
+.sfin{margin:40px 0 0;text-align:center;font-family:var(--f-h);font-weight:900;font-size:13px;letter-spacing:.6em;padding-left:.6em;color:var(--gold)}
+</style>
+<section class="page sec" id="mono" aria-label="야사">
+  <div class="sh rv"><div class="seal">史</div><div><b>野史</b><span>동궁의 뒷이야기</span></div></div>
+  <div class="chaps" id="chapList"></div>
+</section>
 <style>
 #prompt{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23000' stroke-width='.8'%3E%3Cpath d='M14 2L26 14L14 26L2 14Z'/%3E%3Cpath d='M14 8L20 14L14 20L8 14Z' /%3E%3C/g%3E%3Cg fill='%23000'%3E%3Ccircle cx='14' cy='14' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='28' cy='0' r='1.2'/%3E%3Ccircle cx='0' cy='28' r='1.2'/%3E%3Ccircle cx='28' cy='28' r='1.2'/%3E%3C/g%3E%3C/svg%3E");padding-left:14px;padding-right:14px}
 .pcard{position:relative;margin-top:22px;padding:12px;background:linear-gradient(var(--m1),var(--m2));box-shadow:inset 0 0 0 1px #c8a86a55,inset 0 0 0 4px #0003,inset 0 0 0 5px #c8a86a33,0 14px 24px -10px #000c}
@@ -515,33 +575,43 @@ $('#rels').innerHTML=rels.map(r=>`<div class="rel rv" style="--c:${r.c}"><div cl
 
 /* 장면 */
 const scenes=[
- {id:'scene-day',no:'第一幕',rel:'愛妻 · 戀慕',c:'#e7d4a2',title:'볕 드는 동궁',loc:'東宮 · 晝',img:'scene_sohwi',sceneImg:'scene_day2',op:'52% 28%',tag:'제 빈궁을 제가 아끼는 걸, 누가 탓하겠습니까.',
-  a:{n:'진소휘',h:'陳昭輝',img:'sohwi',r:'王世子',k:'#8a6a2c'},b:{n:'서 람',h:'徐嵐',img:'seoram',r:'世子嬪',k:'#b4506e'},m1:'#c3d6d2',m2:'#8eaaa6',pc:'#9c7a3c',k2:'#d8bf86',hp:'50% 30%',note:'팔려 온 혼인이었는데,<br>그 다정함에 그만 마음이 감겼다.',
+ {id:'scene-day',no:'第一幕',rel:'愛妻 · 戀慕',shots:[{img:'scene_sohwi',loc:'東宮 · 春',lines:'__DAY1__'},{img:'scene_day2',loc:'承華殿 · 晝',lines:[['b','보지 마십시오… 이런 꼴은.'],['a','어찌 우십니까. 누가 빈궁을 울렸습니까.'],['b','…아무도 아닙니다. 그저, 저하께서 너무 다정하셔서.'],['a','그게 우실 일입니까.'],['b','저하는 모르십니다. 그 다정함이 제게 얼마나 무거운지.'],['a','그럼 무거운 건 제가 들겠습니다. 빈궁은 기대기만 하세요.']]}],c:'#e7d4a2',title:'볕 드는 동궁',loc:'東宮 · 晝',img:'hero_day',sceneImg:'scene_day2',op:'52% 28%',tag:'제 빈궁을 제가 아끼는 걸, 누가 탓하겠습니까.',
+  a:{n:'진소휘',h:'陳昭輝',img:'sohwi',r:'王世子',k:'#8a6a2c'},b:{n:'서 람',h:'徐嵐',img:'seoram',r:'世子嬪',k:'#b4506e'},m1:'#c3d6d2',m2:'#8eaaa6',pc:'#9c7a3c',k2:'#d8bf86',hp:'46% 30%',note:'팔려 온 혼인이었는데,<br>그 다정함에 그만 마음이 허물어졌다.',
   lines:[['a','바람이 찹니다. 이리 오세요, 빈궁.'],['b','저하, 보는 눈이 많사옵니다.'],['a','보라지요. 제 빈궁을 제가 아끼는 걸 누가 탓하겠습니까.'],['b','…저하께선 어찌 그리 저를 믿으십니까.'],['a','그대가 제게 거짓을 말한 적이 없으니까요.'],['b','……예, 저하.']]},
- {id:'scene-night',no:'第二幕',rel:'脅迫 · 屈服',c:'#e16a77',title:'회랑 뒤편',loc:'回廊 · 暮',img:'scene_siwol',sceneImg:'scene_night2',op:'38% 25%',tag:'오늘 밤, 동궁 뒤뜰로 오세요. 형수님.',
+ {id:'scene-night',no:'第二幕',rel:'脅迫 · 屈服',shots:[{img:'scene_siwol',loc:'回廊 · 暮',lines:'__NIGHT1__'},{img:'scene_night2',loc:'影月閣 · 夜',lines:[['b','…뒤뜰이라 하시더니, 어찌 여기까지 끌고 오셨습니까.'],['a','사람 눈 많은 곳은 질색이라서요. 영월각에 오신 걸 환영합니다.'],['b','농은 그만두십시오. 원하는 게 무엇입니까.'],['a','글쎄요. 형님이 그토록 아끼는 것이 무엇인지, 가까이서 보고 싶어서.'],['b','…2왕자.'],['a','쉿. 그리 부르시면 밖에서 다 듣습니다.']]}],c:'#e16a77',title:'회랑 뒤편',loc:'回廊 · 暮',img:'hero_night',sceneImg:'scene_night2',op:'38% 25%',tag:'오늘 밤, 동궁 뒤뜰로 오세요. 형수님.',
   a:{n:'진시월',h:'陳時月',img:'siwol',r:'二王子',k:'#a3202f'},b:{n:'서 람',h:'徐嵐',img:'seoram',r:'世子嬪',k:'#b4506e'},m1:'#4a0f17',m2:'#1e0507',pc:'#d4b26e',k2:'#e16a77',hp:'56% 30%',note:'비밀을 쥔 손은,<br>놓아 달라는 말에도 풀리지 않는다.',
   lines:[['b','놓으십시오. 사람이 봅니다.'],['a','보면 어떻습니까. 형님께 이르기라도 하시게요?'],['b','…2왕자.'],['a','아, 빈궁마마께서 무엇을 숨기고 계신지도 같이 말씀드려야겠군요.'],['b','원하는 게 뭡니까.'],['a','알면서. 오늘 밤, 동궁 뒤뜰로 오세요. 형수님.']]}
 ];
+scenes.forEach(x=>{x.shots[0].lines=x.lines});
 $('#sceneList').innerHTML=scenes.map((s,si)=>`<section class="page scn" id="${s.id}" aria-label="${esc(s.title)}" style="--c:${s.c};--k2:${s.k2};--m1:${s.m1};--m2:${s.m2};--pc:${s.pc};--hp:${s.hp}">
  <div class="sh shd rv"><div class="seal">${s.rel[0]}</div><div><b>${esc(s.rel)}</b><span>${esc(s.a.n)} × ${esc(s.b.n)}</span></div></div>
  <div class="shero"><img src="img/${s.img}.webp" alt="${esc(s.a.n)}와 ${esc(s.b.n)}"><span class="fr"></span>
-  <div class="sact"><b>${esc(s.no)}</b></div>
-  <div class="sbase"><p class="tg">${esc(s.tag)}</p></div></div>
+  <div class="sact"><b>${esc(s.no)}</b></div></div>
+ <div class="sbase"><p class="tg">${esc(s.tag)}</p></div>
  <div class="sduo rv"><figure><img src="img/${s.a.img}.webp" alt=""><figcaption><small>${esc(s.a.r)}</small><b>${esc(s.a.h)}<span>${esc(s.a.n)}</span></b></figcaption></figure><span class="link">◆</span><figure><img src="img/${s.b.img}.webp" alt=""><figcaption><small>${esc(s.b.r)}</small><b>${esc(s.b.h)}<span>${esc(s.b.n)}</span></b></figcaption></figure></div>
  <p class="snote rv">${s.note}</p>
- <div class="smount rv">
-  <div class="scene" data-s="${si}" style="--op:${s.op}"><div class="sw"><img src="img/${s.sceneImg||s.img}.webp" alt="" loading="lazy"><span class="loc">${esc(s.loc)}</span></div></div>
-  <div class="slip"><div class="sp"><b></b><span></span><em></em></div><p class="line"></p>
-   <div class="sctl"><button type="button" data-prev aria-label="이전 대사">◀</button><div class="sdots">${s.lines.map(()=>'<i></i>').join('')}</div><button type="button" data-next aria-label="다음 대사">▶</button></div></div>
- </div>
+ ${s.shots.map((sh,hi)=>`<figure class="still rv" data-s="${si}" data-h="${hi}"><div class="sbar"><span>場 ${SM[hi]}</span><span>${esc(sh.loc)}</span></div><div class="sw"><img src="img/${sh.img}.webp" alt="" loading="lazy"><div class="subs"><span class="k1"></span></div></div><div class="sbar b"><div class="pg"><i></i></div><span class="n"></span></div></figure>
+ <div class="sctl2"><button type="button" data-prev aria-label="이전 대사">◀</button><button type="button" data-next aria-label="다음 대사">▶</button></div>`).join('')}
 </section>`).join('');
-$$('.scene[data-s]').forEach(sc=>{
- const s=scenes[+sc.dataset.s],L=s.lines,slip=sc.nextElementSibling,sp=slip.querySelector('.sp'),line=slip.querySelector('.line'),dots=[...slip.querySelectorAll('.sdots i')],pv=slip.querySelector('[data-prev]'),nx=slip.querySelector('[data-next]');let i=0;
- const show=j=>{i=j;slip.classList.add('swap');setTimeout(()=>{const ch=L[j][0]==='a'?s.a:s.b;sp.style.setProperty('--kc',ch.k);sp.children[0].textContent=ch.h;sp.children[1].textContent=ch.n;sp.children[2].textContent=SM[j]+' / '+SM[L.length-1];line.textContent=L[j][1];slip.classList.remove('swap')},reduce?0:260);
-  dots.forEach((d,k)=>d.classList.toggle('on',k===j));pv.disabled=j===0;nx.disabled=j===L.length-1};
- pv.addEventListener('click',()=>i>0&&show(i-1));nx.addEventListener('click',()=>i<L.length-1&&show(i+1));sc.addEventListener('click',()=>show((i+1)%L.length));
+$$('.still[data-s]').forEach(st=>{
+ const s=scenes[+st.dataset.s],L=s.shots[+st.dataset.h].lines,ctl=st.nextElementSibling,subs=st.querySelector('.subs'),k1=subs.children[0],bar=st.querySelector('.pg i'),n=st.querySelector('.n'),pv=ctl.querySelector('[data-prev]'),nx=ctl.querySelector('[data-next]');let i=0;
+ const show=j=>{i=j;subs.classList.add('swap');setTimeout(()=>{subs.dataset.w=L[j][0];k1.textContent=L[j][1];subs.classList.remove('swap')},reduce?0:260);
+  bar.style.width=((j+1)/L.length*100)+'%';n.textContent=SM[j]+' / '+SM[L.length-1];pv.disabled=j===0;nx.disabled=j===L.length-1};
+ pv.addEventListener('click',()=>i>0&&show(i-1));nx.addEventListener('click',()=>i<L.length-1&&show(i+1));st.addEventListener('click',()=>show((i+1)%L.length));
  show(0);
 });
+
+/* 이야기 — 장 제목과 본문. 본문은 순서대로:
+   {p:'문단'} 서술 · {d:'대사'} 대사 · {c:'가운데 한 줄'} · {brk:1} 장면 전환 · {img:'파일이름',cap:'설명'} 삽화 */
+const chapters=[
+ {no:'第一話',title:'달님께 묻사옵니다',sub:'徐嵐 · 獨白',story:[{"p": "저하를 기만하려던 것은 아니었다."}, {"p": "그저, 그분을 이토록 깊이 연모하게 될 줄은 미처 알지 못하였을 뿐."}, {"m": "“그대는 제게 거짓을 말한 적이 없으니까요.”"}, {"d": "‘저하, 저는. 저는…….’"}, {"p": "차마 입술을 떼지 못하였다. 목 끝까지 차오른 말들은 끝내 소리가 되지 못한 채 가슴속을 맴돌았다."}, {"img": "st1"}, {"p": "아아, 달님."}, {"p": "제가 감히 그분을 연모하게 된 것이 죄이옵니까."}, {"p": "그분께 진실을 고하지 못한 것이 그리도 큰 허물이옵니까."}, {"p": "아니면, 하필 그 비밀을 그자에게 들키고 만 것이 잘못이옵니까."}, {"brk": 1}, {"img": "st2"}, {"d": "“2왕자 저하, 지금 제게 무슨 말씀을 하시는 것이옵니까!”"}, {"p": "그저 모른 척 지나쳐 주기를 바랐건만, 2왕자의 눈빛에는 단 한 톨의 자비도 보이지 않았다."}, {"p": "대체 무엇을 바라는 것인지, 무엇을 얻고자 이리도 나를 옭아매는 것인지 도무지 헤아릴 수 어려웠다."}, {"p": "비밀이 밝혀지는 순간 모든 것이 끝나리라는 두려움."}, {"p": "그 두려움 앞에서 나는 결국 그가 내미는 손을 뿌리치지 못하였다. 그의 뜻을 거스를 수도, 그의 요구를 외면할 수도 없는 늪에 빠져."}, {"img": "st3"}, {"p": "허나……."}, {"p": "그의 손바닥 위에서 고분고분 놀아날 생각은 추호도 없었다."}, {"p": "비록 지금은 그의 뜻에 따를지언정, 내 모든 것을 내어주지는 않으리라."}, {"img": "st4"}, {"brk": 1}, {"p": "허나 어찌하여,"}, {"p": "그의 앞에 설 때마다 이리도 마음이 어지러운 것인가."}, {"img": "st5"}, {"p": "그것이 오로지 비밀이 드러날지도 모른다는 두려움 때문이라고. 그리 믿고 싶었다."}, {"p": "허나 어쩌면, 두려움이라는 이름 아래 감추어 둔 또 다른 감정이 있는 것은 아닐까."}, {"p": "그의 말 한마디에 흔들리는 마음도, 차마 그에게서 거두지 못하는 시선도."}, {"p": "정녕 모두 두려움에서 비롯된 것이라 할 수 있을까."}, {"p": "달님, 부디 제게 일러 주시옵소서."}, {"p": "제 마음속에 자리한 것이 정녕 두려움뿐이옵니까."}, {"p": "저는…… 저는 대체 어찌해야 하옵니까."}, {"p": "무엇을 지켜야 하고, 누구를 믿어야 하며,"}, {"p": "이 마음을 어디에 두어야 하옵니까."}, {"c": "차마 저하께는 여쭐 수 없는 일이기에, 오늘도 달님께 묻사옵니다."}]},
+ {no:'第二話',title:'조금만 더 이대로',sub:'徐嵐 · 陳昭輝',story:[{"o": "“어찌하여 울고 계십니까.”"}, {"p": "저하는 한동안 말없이 나를 바라보셨다."}, {"p": "평소라면 그냥 지나쳤을 눈물 한 방울조차 놓치지 않으려는 듯, 조심스레 다가와 젖은 뺨을 손끝으로 훔쳐 주셨다."}, {"o": "“무슨 연유로 그리 서럽게 우십니까. 제게 말해 보세요. 무슨 일이 있었기에 이토록 애달프게 우시는 겁니까, 빈궁.”"}, {"p": "다정한 목소리였다. 나를 향한 걱정과 애틋함만이 고스란히 담긴, 한 점 의심도 없는 목소리."}, {"d": "‘저하, 저하…….’"}, {"p": "목 끝까지 차오른 말은 끝내 입 밖으로 나오지 못했다. 나는 그저 저하의 얼굴을 올려다보며, 참아 온 울음을 삼킬 뿐이었다."}, {"img": "st6"}, {"p": "말할 수 없었다."}, {"p": "차마 고할 수 없었다."}, {"p": "그동안 감춰 온 진실도, 저하를 속여 왔다는 사실도."}, {"p": "그 모든 것이 입 밖으로 나오는 순간, 간신히 지켜 온 우리의 시간은 산산이 부서지고 말 테니까."}, {"p": "그러니 부디, 조금만 더 이대로 있게 해 주시기를."}, {"c": "저하께서 나를 여전히 사랑스러운 빈궁으로 바라보아 주시는 지금 이 순간만큼은, 아무 일 없는 척 웃고 싶었다."}]},
+ {no:'第三話',title:'들켜서는 안 되는',sub:'徐嵐 · 陳時月',story:[{"o": "“형수님께서는 어찌 제게만 그리도 차가우십니까.”"}, {"p": "말끝에는 짐짓 서운한 기색이 묻어 있었으나, 그 눈은 조금도 서운해 보이지 않았다."}, {"p": "마치 내 반응을 즐기기라도 하듯, 느긋하면서도 집요한 시선이 나를 옭아맸다."}, {"d": "“원하시는 것은 드리지 않겠습니다.”"}, {"p": "한 치의 망설임도 없이 내뱉은 말이었다."}, {"p": "그에게 더 내어 줄 마음도, 타협할 여지도 없었다."}, {"p": "그러나 그는 물러서지 않았다. 오히려 내 단호한 거절을 비웃기라도 하듯 한 걸음 더 다가섰다."}, {"o": "“형님께 들키고 싶지 않으시다면, 제 말을 들으실 수밖에 없으실 텐데요. 빈궁마마.”"}, {"img": "st7"}, {"p": "순간, 숨이 턱 막혔다."}, {"p": "심장이 철렁 내려앉고, 손끝이 차갑게 식어 갔다."}, {"p": "애써 태연한 낯을 지키려 했으나, 그 한마디는 가슴 깊숙이 파고들어 좀처럼 떨쳐지지 않았다."}, {"p": "틀린 말이 아니었으므로."}, {"p": "그는 내가 감추고 있는 것을 알고 있었고, 그것이 얼마나 위태로운 비밀인지도 알고 있었다."}, {"p": "아무리 고개를 들고 그를 노려본들, 그 사실만큼은 부정할 수 없었다."}, {"p": "저하께서는 절대로 아셔서는 안 되었다."}, {"p": "내가 무엇을 숨기고 있는지, 그리고 지금의 평온을 얼마나 간절히 지키고 싶어 하는지."}, {"p": "모든 것이 밝혀지는 순간, 다시는 이전과 같은 얼굴로 그분을 마주할 수 없을 테니까."}, {"p": "그러니 안 된다."}, {"c": "무슨 일이 있더라도, 저하께만은…… 절대로 들켜서는 안 되었다."}]}
+];
+const rStory=st=>st.map(x=>x.img?`<figure><img src="img/${x.img}.webp" alt="" loading="lazy">${x.cap?`<figcaption>${esc(x.cap)}</figcaption>`:''}</figure>`:x.brk?'<div class="brk">◆ ◆ ◆</div>':x.o?`<p class="d o">${esc(x.o)}</p>`:x.d?`<p class="d">${esc(x.d)}</p>`:x.m?`<p class="c m">${esc(x.m)}</p>`:x.c?`<p class="c">${esc(x.c)}</p>`:`<p>${esc(x.p)}</p>`).join('');
+$('#chapList').innerHTML=chapters.map((c,i)=>{const th=(c.story.find(x=>x.img)||{}).img;return `<article class="ch2 rv"><button type="button" aria-expanded="false">${th?`<img class="th" src="img/${th}.webp" alt="">`:'<span></span>'}<span class="tt"><small>${esc(c.no)}</small><b>${esc(c.title)}</b>${c.sub?`<span>${esc(c.sub)}</span>`:''}</span><span class="ar">▼</span></button>
+ <div class="body"><header class="chap"><small>${esc(c.no)}</small><h3>${esc(c.title)}</h3>${c.sub?`<p>${esc(c.sub)}</p>`:''}</header><div class="story">${rStory(c.story)}</div><p class="sfin">― 完 ―</p></div></article>`}).join('');
+$('#chapList').addEventListener('click',e=>{const b=e.target.closest('.ch2>button');if(!b)return;const a=b.parentElement,o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);if(o)setTimeout(()=>a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),50)});
 
 /* 프롬프트 — 각 칸에 프롬프트를 붙여 넣으면 됨 */
 const prompts=[
