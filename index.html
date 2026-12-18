@@ -7,7 +7,7 @@
 <meta name="claude:search" content="동양풍 가상 왕국을 배경으로 한 세 인물의 캐릭터 소개 웹사이트. 휴대폰 화면 비율의 사이트를 옆으로 넘기며 표지, 서장, 인물 카드, 관계도, 대사 자막이 바뀌는 장면 스틸을 본다. 먹빛 비단 바탕에 금박 테두리와 구름무늬, 주홍 낙관, 한자 제목을 쓴 고급스러운 궁중 로맨스 판타지 소개 페이지.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#0d0c11;--silk:#16141b;--silk2:#1e1b24;--ivory:#efe7d8;--mute:#a59d8f;--dim:#6b6458;--gold:#c8a86a;--gold2:#e7d4a2;--cin:#b5313b;--pink:#e7a5bc;--line:#c8a86a33;
 --f-h:"Noto Serif KR",serif;--f-b:"Gowun Batang","Noto Serif KR",serif;
@@ -74,8 +74,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   <button class="item" type="button" data-to="relation"><em>陸</em><b>關係</b><span>관계도</span></button>
   <button class="item" type="button" data-to="scene-day"><em>柒</em><b>第一幕</b><span>볕 드는 동궁</span></button>
   <button class="item" type="button" data-to="scene-night"><em>捌</em><b>第二幕</b><span>회랑 뒤편</span></button>
-  <button class="item" type="button" data-to="mono"><em>玖</em><b>野史</b><span>동궁의 뒷이야기</span></button>
-  <button class="item" type="button" data-to="prompt"><em>拾</em><b>畫訣</b><span>프롬프트</span></button>
+  <button class="item" type="button" data-to="song"><em>玖</em><b>主題曲</b><span>주제곡</span></button>
+  <button class="item" type="button" data-to="mono"><em>拾</em><b>野史</b><span>동궁의 뒷이야기</span></button>
+  <button class="item" type="button" data-to="prompt"><em>拾壹</em><b>畫訣</b><span>프롬프트</span></button>
 </nav>
 
 <main class="app" id="app">
@@ -378,6 +379,71 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 <div id="sceneList" style="display:contents"></div>
 
 <style>
+#song{--sans:"Noto Sans KR",system-ui,sans-serif;position:relative;padding:76px 20px 130px;isolation:isolate;overflow-x:hidden}
+#song::before{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;top:-40px;height:620px;background:url(img/song_cover.webp) center/cover;filter:blur(46px) saturate(1.3) brightness(.55);opacity:.85}
+#song::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:300px;height:400px;background:linear-gradient(#0d0c1100,var(--ink))}
+.np{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.3em;color:#ffffffa6;text-align:center}
+.cover{position:relative;width:min(76vw,290px);aspect-ratio:1;margin:18px auto 0;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -18px #000d,0 0 0 1px #ffffff1a;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover.pause{transform:scale(.92)}
+.meta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:28px 4px 0}
+.meta b{display:block;font-family:var(--sans);font-weight:700;font-size:24px;letter-spacing:-.01em;color:#fff}
+.meta span{display:block;margin-top:4px;font-family:var(--sans);font-size:14px;color:#ffffff99}
+.rep{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#ffffff80}
+.rep[aria-pressed=true]{color:#fff;background:#ffffff1f}
+.rep svg,.ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbar{position:relative;height:4px;margin:22px 4px 0;border-radius:4px;background:#ffffff26;cursor:pointer}
+.pbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:#fff}
+.pbar i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0008}
+.ptime{display:flex;justify-content:space-between;margin:8px 4px 0;font-family:var(--sans);font-size:12px;color:#ffffff80;font-variant-numeric:tabular-nums}
+.ctls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.ctl{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#ffffffd9}
+.ctl small{position:absolute;font-family:var(--sans);font-size:9px;font-weight:700;margin-top:1px}
+.ctl{position:relative}
+.play{width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;box-shadow:0 10px 30px -8px #000c}
+.play svg{width:26px;height:26px;fill:currentColor}
+.play:disabled,.ctl:disabled{opacity:.35}
+.lyr{margin-top:34px;padding:22px 20px 30px;border-radius:20px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff14;backdrop-filter:blur(12px);--r:#e7a5bc;--w:#e2707c;--h:#9cc9c2;--all:#d9c28f;font-family:var(--sans)}
+.lyr .lt{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:14px;font-weight:700;letter-spacing:.1em;color:#ffffffd9}
+.lyr .lines{display:flex;flex-direction:column;gap:18px}
+.lyr .blk{max-width:86%;font-size:15px;font-weight:400;line-height:1.85;letter-spacing:-.01em;word-break:keep-all;color:#ffffffe0}
+.lyr .blk p{margin:0}
+.lyr .blk .br{display:block;height:12px}
+.lyr .blk .nm{display:block;margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.2em;color:#ffffff80}
+.lyr .blk.h{align-self:flex-start;text-align:left;padding-left:12px;border-left:2px solid var(--h)}
+.lyr .blk.h .nm{color:var(--h)}
+.lyr .blk.w{align-self:flex-end;text-align:right;padding-right:12px;border-right:2px solid var(--w)}
+.lyr .blk.w .nm{color:var(--w)}
+.lyr .blk.r{align-self:center;text-align:center;max-width:92%}
+.lyr .blk.r .nm{color:var(--r)}
+.lyr .blk.r .nm::before,.lyr .blk.r .nm::after{content:"";display:inline-block;width:14px;height:1px;margin:0 8px;vertical-align:middle;background:var(--r)}
+.lyr .blk.all{align-self:center;text-align:center;font-weight:700;font-size:16px;color:#fff}
+.lyr .blk.all .nm{color:var(--all)}
+.lyr .blk.n{align-self:center;text-align:center}
+.lyr .blk.n .nm{display:none}
+.lyr .part{align-self:center;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.25em;color:#ffffff99}
+.lyr .dv{align-self:center;width:24px;height:1px;margin:4px 0;background:#ffffff26}
+.lyr .hd{display:flex;align-items:center;gap:12px;margin:8px 0;color:#ffffff59;font-size:11px}
+.lyr .hd::before,.lyr .hd::after{content:"";flex:1;height:1px;background:#ffffff14}
+.lyr .fin{align-self:center;margin-top:10px;font-size:15px;font-weight:700;font-style:italic;letter-spacing:.04em;color:#fff}
+.lyr .empty{color:#ffffff80;font-size:13.5px;text-align:center}
+</style>
+<section class="page" id="song" aria-label="주제곡">
+  <p class="np">주제곡</p>
+  <div class="cover pause" id="disc"><img src="img/song_cover.webp" alt="현대복 차림의 소휘, 서람, 시월"></div>
+  <div class="meta"><div><b id="songTitle"></b><span id="songSub"></span></div></div>
+  <div class="pbar" id="pbar"><i></i></div>
+  <div class="ptime"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  <div class="ctls">
+    <button class="ctl" id="restart" type="button" aria-label="처음부터 재생"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6l-9 6 9 6z" fill="currentColor"/></svg></button>
+    <button class="ctl" id="back10" type="button" aria-label="10초 뒤로"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg><small>10</small></button>
+    <button class="play" id="playBtn" type="button" aria-label="재생"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="ctl" id="fwd10" type="button" aria-label="10초 앞으로"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg><small>10</small></button>
+    <button class="ctl rep" id="repBtn" type="button" aria-pressed="false" aria-label="반복 재생"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
+  </div>
+  <div class="lyr"><p class="lt"><span>가사</span></p><div class="lines" id="lyrics"></div></div>
+</section>
+<style>
 #mono{padding-left:0;padding-right:0}
 #mono .sh{margin-left:22px;margin-right:22px}
 .chap{margin:6px 22px 30px;text-align:center}
@@ -511,7 +577,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹'],SM=['一','二','三','四','五','六','七','八'];
+const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳'],SM=['一','二','三','四','五','六','七','八'];
 
 /* 표지 자막 */
 const kvLines=[['진소휘','내 빈궁은, 이 세상에 단 하나뿐입니다.'],['서 람','들키는 순간, 모든 것이 끝난다.'],['진시월','형님은 모르시지요. 형수님이 사내라는 걸.']];
@@ -601,6 +667,45 @@ $$('.still[data-s]').forEach(st=>{
  show(0);
 });
 
+/* 노래 — src에 음원 파일 이름, lyrics에 가사 줄 (빈 줄은 '') */
+const song={title:'Love, Unspoken',sub:'소휘 × 서람 × 시월',src:'love_unspoken.mp3',raw:"〈 Love, Unspoken 〉\n\n서람 × 시월 × 소휘\n\n─── ♡ ───\n\n01. 서람\n\n당신에게 돌아가는 길\n오늘따라 유난히 길어\n차창에 비친 내 얼굴에\n익숙한 미소를 그려\n\n어떤 표정으로 안겨야\n어제와 같은 내가 될까\n사랑한다는 그 한마디는\n여전히 거짓이 아닌데\n\n02. 시월\n\n네 왼손에 빛나는 반지\n제법 잘 어울리네\n형의 아내가 되어 버린 넌\n아직도 낯설기만 한데\n\n내가 모르는 너보다\n형이 모르는 네가 많아\n그 사실 하나에 기대어\n오늘도 너를 기다려\n\n───\n\n서람\n아무 일도 없었던 것처럼\n\n시월\n아무 마음도 없었던 것처럼\n\n서람\n서로를 지나칠 수 있다면\n\n시월\n진작에 그럴 수 있었다면\n\n───\n\n03. 서람\n\n마음은 마음대로 되지 않아\n변명은 변명으로 남을 테지만\n어느 품에 안겨 눈을 감아도\n또 다른 온기가 그리워져\n\n한 사람의 행복을 빌면서\n한 사람의 불행을 바라는\n이토록 모순된 마음마저\n사랑이라 부를 수 있을까\n\n알면서도, 알면서도\n오늘도 같은 거짓말\n\n─── ♡ ───\n\n04. 소휘\n\n두 사람을 위해 차려 둔\n저녁은 벌써 식어 가고\n현관에 울리는 발소리\n오늘도 늦었네\n\n네가 고르는 단어마다\n조금씩 길어지는 침묵\n서툴게 준비한 거짓말을\n오늘도 믿어 줄게\n\n내가 묻지 않는다는 게\n모른다는 뜻은 아닌데\n너는 참 이상할 만큼\n나를 믿고 있구나\n\n───\n\n시월\n그렇게 눈을 감고 있으면\n영원히 네 것일 줄 알았어?\n\n소휘\n그렇게 손을 뻗고 있으면\n언젠가 네 것일 줄 알았어?\n\n시월\n네가 모르는 그 애의 얼굴\n\n소휘\n네가 가질 수 없는 그 애의 내일\n\n시월\n언제부터 알고 있었어?\n\n소휘\n언제부터 몰랐을 것 같아?\n\n───\n\n05. 서람\n\n어제의 일을 묻지 않는\n당신이 조금은 미웠어\n차라리 나를 원망했다면\n이 마음이 가벼웠을까\n\n내가 감추려 했던 것은\n사실 하나뿐이었는데\n언제부터 이렇게 많은\n비밀을 품게 된 걸까\n\n───\n\n서람\n마음은 마음대로 되지 않아\n변명은 변명으로 남을 테지만\n\n시월\n네가 돌아가는 그곳에\n내 자리는 없다는 걸 알아\n\n소휘\n네가 돌아오는 이유가\n사랑이 아닐지도 몰라\n\n서람\n서로가 서로를 속이면서\n서로에게 진심인 우리를\n대체 어떤 이름으로\n기억해야 하는 걸까\n\nALL\n알면서도, 알면서도\n오늘도 같은 거짓말\n\n─── ♡ ───\n\n06. 시월\n\n네가 형의 아내가 되기 전\n아무런 약속도 없었던 너\n그때부터 시작된 마음을\n이제 와 잘못이라 하지 마\n\n조금 더 일찍 손을 잡았다면\n조금 더 솔직할 수 있었다면\n지금 네 왼손의 그 반지는\n내가 준 것이었을 텐데\n\n뒤늦게 시작된 사랑이라면\n차라리 포기할 수 있었겠지\n그런데 어째서 내게만\n늦었다는 말을 하는 거야\n\n07. 소휘\n\n네가 내게 돌아오는 밤을\n정말 우연이라 생각했어?\n몇 번이고 흔들리는 너를\n내가 그저 지켜봤을까\n\n네가 숨겨 온 비밀 하나\n그보다 더 많은 나의 비밀\n어느 쪽이 먼저 드러날지\n조금은 궁금하기도 해\n\n네가 나를 속이는 동안\n나는 누구를 속이고 있었을까\n아무것도 모르는 사람처럼\n웃는 건 어렵지 않았어\n\n08. 서람\n\n당신을 사랑하게 된 것도\n그에게 마음이 흔들린 것도\n처음부터 정해진 일이었다면\n나는 무엇을 선택한 걸까\n\n어디까지가 나의 욕심이고\n어디부터가 당신의 뜻일까\n사랑받고 있다고 믿었던 나는\n무엇을 모르고 있었을까\n\n─── ♡ ───\n\n09. Love, Unspoken\n\n서람\n마음은 마음대로 되지 않아\n알면서도, 알면서도\n\n시월\n네가 형의 아내가 되기 전부터\n내 마음은 줄곧 너였는데\n\n소휘\n네가 누구를 사랑하더라도\n돌아올 곳은 정해져 있는데\n\n서람\n한 사람의 행복을 빌면서\n한 사람의 불행을 바라는\n\n시월\n이미 늦었다는 걸 알면서도\n\n소휘\n모든 게 내 뜻대로였다는 걸\n\n서람\n끝내 알지 못한 채\n\nALL\n알면서도, 알면서도\n사랑이라는 이름 아래\n오늘도 같은 거짓말\n\n───\n\n10. Outro\n\n시월\n조금만 더 일찍이었다면\n네 옆에 내가 있었을까\n\n서람\n오늘도 당신에게 돌아가는 길\n다른 당신을 생각해\n\n소휘\n네가 돌아오는 이 길을\n누가 만들어 뒀을까\n\n─── ♡ ───\n\nLove, Unspoken."};
+{
+ $('#songTitle').textContent=song.title||'제목 미정';$('#songSub').textContent=song.sub||'';
+ const SPK={'서람':'r','시월':'w','소휘':'h','ALL':'all'};
+ const lyrHTML=raw=>{const NM={r:'서람',w:'시월',h:'소휘',all:'ALL'};let out=[],blk=null,cur='',first=true;
+  const close=()=>{if(blk){out.push(`<div class="blk ${blk.k}"><span class="nm">${NM[blk.k]||''}</span>${blk.h.join('')}</div>`);blk=null}};
+  const open=k=>{close();blk={k,h:[]}};
+  raw.split('\n').map(l=>l.trim()).forEach((l,i)=>{
+   if(i<3&&(/^〈/.test(l)||/×/.test(l)))return;
+   if(!l){if(blk&&blk.h.length&&blk.h[blk.h.length-1]!=='<i class="br"></i>')blk.h.push('<i class="br"></i>');return}
+   if(/^─+ ♡ ─+$/.test(l)){close();out.push('<div class="hd">♡</div>');cur='';return}
+   if(/^─+$/.test(l)){close();out.push('<div class="dv"></div>');return}
+   let m=l.match(/^(\d\d)\. (.+)$/);
+   if(m){close();cur=SPK[m[2]]||'';if(!cur)out.push(`<div class="part">${esc(m[2])}</div>`);return}
+   if(SPK[l]){cur=SPK[l];close();return}
+   if(/^Love, Unspoken\.$/.test(l)){close();out.push(`<p class="fin">${esc(l)}</p>`);return}
+   if(!blk||blk.k!==(cur||'n'))open(cur||'n');
+   blk.h.push(`<p>${esc(l)}</p>`)});
+  close();return out.join('').replace(/<i class="br"><\/i><\/div>/g,'</div>')};
+ $('#lyrics').innerHTML=song.raw?lyrHTML(song.raw):'<p class="empty">가사를 보내주시면 이곳에 들어갑니다.</p>';
+ const btn=$('#playBtn'),bar=$('#pbar'),fill=bar.firstElementChild,disc=$('#disc'),rep=$('#repBtn');
+ const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+ if(!song.src){btn.disabled=true;$('#back10').disabled=true;$('#fwd10').disabled=true;$('#restart').disabled=true}else{
+  const au=new Audio('audio/'+song.src);au.preload='metadata';
+  au.addEventListener('loadedmetadata',()=>$('#tDur').textContent=fmt(au.duration));
+  au.addEventListener('timeupdate',()=>{$('#tCur').textContent=fmt(au.currentTime);fill.style.width=(au.currentTime/au.duration*100||0)+'%'});
+  const PL='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  au.addEventListener('play',()=>{btn.innerHTML=PA;btn.setAttribute('aria-label','일시정지');disc.classList.remove('pause')});
+  au.addEventListener('pause',()=>{btn.innerHTML=PL;btn.setAttribute('aria-label','재생');disc.classList.add('pause')});
+  $('#restart').addEventListener('click',()=>{au.currentTime=0;au.play().catch(()=>{})});
+  $('#back10').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-10)});
+  $('#fwd10').addEventListener('click',()=>{if(au.duration)au.currentTime=Math.min(au.duration,au.currentTime+10)});
+  btn.addEventListener('click',()=>{if(au.paused)au.play().catch(()=>{});else au.pause()});
+  bar.addEventListener('click',e=>{const r=bar.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
+  rep.addEventListener('click',()=>{au.loop=!au.loop;rep.setAttribute('aria-pressed',au.loop)});
+ }
+}
+
 /* 이야기 — 장 제목과 본문. 본문은 순서대로:
    {p:'문단'} 서술 · {d:'대사'} 대사 · {c:'가운데 한 줄'} · {brk:1} 장면 전환 · {img:'파일이름',cap:'설명'} 삽화 */
 const chapters=[
@@ -635,7 +740,7 @@ $$('#promptList .pcard').forEach(card=>{
 const app=$('#app'),menu=$('#menu');
 $('#menuBtn').addEventListener('click',()=>{menu.classList.add('on');$('#menuClose').focus()});
 $('#menuClose').addEventListener('click',()=>{menu.classList.remove('on');$('#menuBtn').focus()});
-const pages=$$('.page'),names=pages.map(p=>p.id==='top'?'表紙':p.id==='end'?'終':p.id.startsWith('scene')?scenes.find(s=>s.id===p.id).no:p.classList.contains('person')?chars.find(c=>c.id===p.id).h:(p.querySelector('.sh b')?.textContent||''));
+const pages=$$('.page'),names=pages.map(p=>p.id==='top'?'表紙':p.id==='song'?'주제곡':p.id==='end'?'終':p.id.startsWith('scene')?scenes.find(s=>s.id===p.id).no:p.classList.contains('person')?chars.find(c=>c.id===p.id).h:(p.querySelector('.sh b')?.textContent||''));
 const pgDots=$('#pgDots'),pgName=$('#pgName'),pgPrev=$('#pgPrev'),pgNext=$('#pgNext'),nav=$('#nav');
 pgDots.innerHTML=pages.map(()=>'<i></i>').join('');
 const dots=[...pgDots.children];let cur=-1;
